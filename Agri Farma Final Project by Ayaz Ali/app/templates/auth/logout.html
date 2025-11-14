@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Logged Out - AgriFarma{% endblock %}
+
+{% block content %}
+<div class="auth-section container">
+    <h1 class="page-title">You have been logged out</h1>
+    <p>
+        Thank you for visiting AgriFarma.<br>
+        <a href="{{ url_for('auth.login') }}">Click here to log in again</a> or
+        <a href="{{ url_for('main.index') }}">return to the homepage</a>.
+    </p>
+</div>
+{% endblock %}

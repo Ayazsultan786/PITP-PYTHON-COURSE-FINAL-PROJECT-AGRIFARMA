@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriFarma - Empowering Farmers in Pakistan</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+   <!--<link rel="stylesheet" href="style.css">-->
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🌾</span>
+                <span class="logo-text">AgriFarma</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#forum" class="nav-link">Forum</a></li>
+                <li><a href="#knowledge" class="nav-link">Knowledge Base</a></li>
+                <li><a href="#consultancy" class="nav-link">Consultancy</a></li>
+                <li><a href="#marketplace" class="nav-link">Marketplace</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn-cart" id="btnCart">
+                    🛒 <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+                <a href="{{ url_for('auth.login') }}" class="btn-login">Login</a>
+                <a href="{{ url_for('auth.register') }}" class="btn-register">Register</a>
+                <div class="user-profile" id="userProfile" style="display: none;">
+                    <img src="" alt="Profile" class="profile-pic" id="profilePic">
+                    <span class="profile-name" id="profileName"></span>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <a href="{{ url_for('auth.profile') }}">My Profile</a>
+                        <a href="#" id="btnAdminDash" style="display: none;">Admin Dashboard</a>
+                        <a href="{{ url_for('auth.logout') }}" id="btnLogout">Logout</a>
+                    </div>
+                </div>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main id="mainContent">
+        <!-- HOME PAGE -->
+        <section id="home" class="page active">
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <div class="hero-overlay"></div>
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1762949097/search_images/45198a9182df305f4432930f98b6d794d4685abd.jpg" alt="Farmer in field" class="hero-image">
+                <div class="hero-content">
+                    <h1 class="hero-title">Welcome to AgriFarma</h1>
+                    <p class="hero-subtitle">Empowering Farmers Across Pakistan</p>
+                    <p class="hero-description">Connect, Learn, Grow, and Sell with Pakistan's Leading Agricultural Platform</p>
+                    <div class="hero-buttons">
+                        <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-pulse">Get Started</a>
+                        <button class="btn btn-outline" id="btnLearnMore">Learn More</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="features-section">
+                <div class="container">
+                    <h2 class="section-title">Our Services</h2>
+                    <div class="features-grid">
+                        <div class="feature-card" data-animation="fade-in">
+                            <div class="feature-icon">📚</div>
+                            <h3>Knowledge Base</h3>
+                            <p>Access expert articles, success stories, and farming techniques from experienced farmers</p>
+                        </div>
+                        <div class="feature-card" data-animation="fade-in">
+                            <div class="feature-icon">💬</div>
+                            <h3>Discussion Forum</h3>
+                            <p>Connect with fellow farmers, ask questions, and share your farming experiences</p>
+                        </div>
+                        <div class="feature-card" data-animation="fade-in">
+                            <div class="feature-icon">👨‍🌾</div>
+                            <h3>Expert Consultancy</h3>
+                            <p>Get professional advice from certified agricultural consultants and experts</p>
+                        </div>
+                        <div class="feature-card" data-animation="fade-in">
+                            <div class="feature-icon">🛒</div>
+                            <h3>Marketplace</h3>
+                            <p>Buy quality seeds, tools, and equipment or sell your fresh produce directly</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics Section -->
+            <div class="stats-section">
+                <div class="container">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="statFarmers">1,250+</div>
+                            <div class="stat-label">Registered Farmers</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="statPosts">3,500+</div>
+                            <div class="stat-label">Knowledge Posts</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="statProducts">500+</div>
+                            <div class="stat-label">Products Available</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="statExperts">150+</div>
+                            <div class="stat-label">Expert Consultants</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Latest Blog Posts -->
+            <div class="blog-preview-section">
+                <div class="container">
+                    <h2 class="section-title">Latest from Knowledge Base</h2>
+                    <div class="blog-preview-grid" id="blogPreview"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FORUM PAGE -->
+        <section id="forum" class="page">
+            <div class="breadcrumb">
+                <span>Home</span> / <span>Discussion Forum</span>
+            </div>
+            <div class="page-container">
+                <aside class="sidebar">
+                    <h3>Categories</h3>
+                    <div class="category-list" id="forumCategories"></div>
+                </aside>
+                <div class="main-content">
+                    <div class="content-header">
+                        <h1>Discussion Forum</h1>
+                        <button class="btn btn-primary" id="btnNewThread">Start New Thread</button>
+                    </div>
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search discussions..." id="forumSearch">
+                    </div>
+                    <div class="thread-list" id="threadList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KNOWLEDGE BASE PAGE -->
+        <section id="knowledge" class="page">
+            <div class="breadcrumb">
+                <span>Home</span> / <span>Knowledge Base</span>
+            </div>
+            <div class="page-container">
+                <aside class="sidebar">
+                    <h3>Categories</h3>
+                    <div class="category-list">
+                        <div class="category-item">Success Stories</div>
+                        <div class="category-item">Techniques</div>
+                        <div class="category-item">Farmer Experience</div>
+                        <div class="category-item">Best Practices</div>
+                    </div>
+                    <div class="sidebar-section">
+                        <h4>Trending Articles</h4>
+                        <div class="trending-list" id="trendingArticles"></div>
+                    </div>
+                </aside>
+                <div class="main-content">
+                    <div class="content-header">
+                        <h1>Knowledge Base</h1>
+                        <button class="btn btn-primary" id="btnNewPost">Create New Post</button>
+                    </div>
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search articles..." id="knowledgeSearch">
+                    </div>
+                    <div class="blog-grid" id="blogGrid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONSULTANCY PAGE -->
+        <section id="consultancy" class="page">
+            <div class="breadcrumb">
+                <span>Home</span> / <span>Consultancy Services</span>
+            </div>
+            <div class="page-container">
+                <aside class="sidebar">
+                    <h3>Expertise Areas</h3>
+                    <div class="category-list">
+                        <div class="category-item active">All Consultants</div>
+                        <div class="category-item">Soil Management</div>
+                        <div class="category-item">Irrigation</div>
+                        <div class="category-item">Crop Disease</div>
+                        <div class="category-item">Fertilization</div>
+                        <div class="category-item">Pest Control</div>
+                    </div>
+                    <div class="sidebar-section">
+                        <button class="btn btn-secondary btn-full" id="btnRegisterConsultant">Register as Consultant</button>
+                    </div>
+                </aside>
+                <div class="main-content">
+                    <div class="content-header">
+                        <h1>Expert Consultants</h1>
+                        <div class="search-bar">
+                            <input type="text" placeholder="Search consultants..." id="consultantSearch">
+                        </div>
+                    </div>
+                    <div class="consultant-grid" id="consultantGrid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MARKETPLACE PAGE -->
+        <section id="marketplace" class="page">
+            <div class="breadcrumb">
+                <span>Home</span> / <span>Marketplace</span>
+            </div>
+            <div class="page-container">
+                <aside class="sidebar">
+                    <h3>Categories</h3>
+                    <div class="category-list" id="productCategories"></div>
+                    <div class="sidebar-section">
+                        <h4>Price Range</h4>
+                        <input type="range" min="0" max="50000" value="50000" id="priceRange">
+                        <div class="price-display">Up to PKR <span id="priceValue">50000</span></div>
+                    </div>
+                    <div class="sidebar-section">
+                        <button class="btn btn-secondary btn-full" id="btnSellProduce">Sell Your Produce</button>
+                    </div>
+                </aside>
+                <div class="main-content">
+                    <div class="content-header">
+                        <h1>Marketplace</h1>
+                        <div class="search-bar">
+                            <input type="text" placeholder="Search products..." id="productSearch">
+                        </div>
+                    </div>
+                    <div class="featured-products" id="featuredProducts"></div>
+                    <h2 class="section-subtitle">All Products</h2>
+                    <div class="product-grid" id="productGrid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- USER PROFILE PAGE -->
+        <section id="profile" class="page">
+            <div class="breadcrumb">
+                <span>Home</span> / <span>My Profile</span>
+            </div>
+            <div class="profile-container">
+                <div class="profile-header-section">
+                    <div class="profile-photo-large" id="profilePhotoLarge"></div>
+                    <div class="profile-info">
+                        <h1 id="profileFullName">User Name</h1>
+                        <p class="profile-location" id="profileLocation">Location</p>
+                        <span class="profile-badge" id="profileBadge">Farmer</span>
+                    </div>
+                    <button class="btn btn-secondary" id="btnEditProfile">Edit Profile</button>
+                </div>
+                <div class="profile-stats-section">
+                    <div class="profile-stat">
+                        <div class="stat-value" id="profileJoinDate">Jan 15, 2025</div>
+                        <div class="stat-label">Member Since</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="stat-value" id="profilePostCount">12</div>
+                        <div class="stat-label">Posts</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="stat-value" id="profileLikes">45</div>
+                        <div class="stat-label">Likes Received</div>
+                    </div>
+                </div>
+                <div class="profile-content">
+                    <h2>Recent Activity</h2>
+                    <div class="activity-list" id="activityList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADMIN DASHBOARD -->
+        <section id="admin" class="page">
+            <div class="breadcrumb">
+                <span>Home</span> / <span>Admin Dashboard</span>
+            </div>
+            <div class="admin-container">
+                <h1>Admin Dashboard</h1>
+                <div class="admin-stats-grid">
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon">👥</div>
+                        <div class="admin-stat-value">1,250</div>
+                        <div class="admin-stat-label">Total Users</div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon">📝</div>
+                        <div class="admin-stat-value">3,500</div>
+                        <div class="admin-stat-label">Total Posts</div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon">🛍️</div>
+                        <div class="admin-stat-value">500</div>
+                        <div class="admin-stat-label">Products</div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div class="admin-stat-icon">💰</div>
+                        <div class="admin-stat-value">PKR 2.5M</div>
+                        <div class="admin-stat-label">Total Revenue</div>
+                    </div>
+                </div>
+                <div class="admin-tabs">
+                    <button class="admin-tab active" data-tab="users">User Management</button>
+                    <button class="admin-tab" data-tab="content">Content Moderation</button>
+                    <button class="admin-tab" data-tab="products">Product Management</button>
+                    <button class="admin-tab" data-tab="consultants">Consultant Approval</button>
+                    <button class="admin-tab" data-tab="orders">Orders</button>
+                    <button class="admin-tab" data-tab="reports">Reports</button>
+                </div>
+                <div class="admin-content" id="adminContent"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>About AgriFarma</h3>
+                <p>Pakistan's leading agricultural platform connecting farmers with knowledge, experts, and markets.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#forum">Forum</a></li>
+                    <li><a href="#knowledge">Knowledge Base</a></li>
+                    <li><a href="#consultancy">Consultancy</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Categories</h3>
+                <ul>
+                    <li><a href="#">Crops</a></li>
+                    <li><a href="#">Irrigation</a></li>
+                    <li><a href="#">Pest Control</a></li>
+                    <li><a href="#">Soil Management</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <p>📧 info@agrifarma.com</p>
+                <p>📱 +92-321-5555555</p>
+                <p>📍 Karachi, Pakistan</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 AgriFarma. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+
+    <div class="modal" id="cartModal">
+        <div class="modal-content modal-large">
+            <span class="modal-close">&times;</span>
+            <h2>Shopping Cart</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <h3>Total: PKR <span id="cartTotal">0</span></h3>
+                <button class="btn btn-primary" id="btnCheckout">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+    <!--<script src="app.js"></script>-->
+</body>
+</html>

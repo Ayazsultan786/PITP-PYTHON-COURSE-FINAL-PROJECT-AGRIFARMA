@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - AgriFarma{% endblock %}
+
+{% block content %}
+<div class="admin-section container">
+    <h1>Admin Dashboard</h1>
+    <div class="admin-stats">
+        <div class="admin-stat">
+            <strong>Total Users</strong>
+            <div class="stat-value">{{ user_count }}</div>
+        </div>
+        <div class="admin-stat">
+            <strong>Total Products</strong>
+            <div class="stat-value">{{ product_count }}</div>
+        </div>
+        <div class="admin-stat">
+            <strong>Total Orders</strong>
+            <div class="stat-value">{{ order_count }}</div>
+        </div>
+    </div>
+    <div class="admin-links">
+        <a href="{{ url_for('admin.users') }}" class="btn">Manage Users</a>
+        <a href="{{ url_for('admin.products') }}" class="btn">Manage Products</a>
+        <a href="{{ url_for('admin.orders') }}" class="btn">Manage Orders</a>
+        <a href="{{ url_for('admin.consultants') }}" class="btn">Manage Consultants</a>
+        <a href="{{ url_for('admin.create_admin') }}" class="btn">Create Admin</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}My Profile - AgriFarma{% endblock %}
+
+{% block content %}
+<div class="auth-section container">
+    <h1 class="page-title">My Profile</h1>
+    <div class="profile-info">
+        <p><strong>Username:</strong> {{ user.username }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Mobile:</strong> {{ user.mobile or "-" }}</p>
+        <p><strong>Location:</strong> 
+            {{ user.city or "" }}{% if user.city and (user.state or user.country) %}, {% endif %}
+            {{ user.state or "" }}{% if user.state and user.country %}, {% endif %}
+            {{ user.country or "" }}
+        </p>
+        <p><strong>Account Type:</strong>
+            {% if user.is_admin %}Admin{% else %}User{% endif %}
+        </p>
+        <p><strong>Registered:</strong>
+            {{ user.created_at.strftime('%Y-%m-%d') if user.created_at else "" }}
+        </p>
+    </div>
+</div>
+{% endblock %}

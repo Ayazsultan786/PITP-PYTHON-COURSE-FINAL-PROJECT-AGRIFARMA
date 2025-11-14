@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import render_field %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h1 class="card-title">Register as a Consultant</h1>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="{{ url_for('consultancy.register_consultant') }}">
+                        {{ form.hidden_tag() }}
+                        <div class="mb-3">
+                            {{ render_field(form.expertise_area, class="form-control") }}
+                        </div>
+                        <div class="mb-3">
+                            {{ render_field(form.experience_years, class="form-control") }}
+                        </div>
+                        <div class="mb-3">
+                            {{ render_field(form.bio, class="form-control", rows="5") }}
+                        </div>
+                        <div class="d-grid">
+                            {{ form.submit(class="btn btn-primary") }}
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

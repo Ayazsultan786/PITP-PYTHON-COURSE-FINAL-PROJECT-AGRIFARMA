@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Register - AgriFarma{% endblock %}
+
+{% block content %}
+<div class="auth-section container">
+    <h1 class="page-title">Register for AgriFarma</h1>
+    <form class="auth-form" action="" method="post">
+        <div class="form-group">
+            <label for="username">Username:</label>
+            <input id="username" name="username" type="text" placeholder="Choose a username" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email address:</label>
+            <input id="email" name="email" type="email" placeholder="Enter your email address" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Password:</label>
+            <input id="password" name="password" type="password" placeholder="Create a password" required>
+        </div>
+        <div class="form-group">
+            <label for="confirm_password">Confirm Password:</label>
+            <input id="confirm_password" name="confirm_password" type="password" placeholder="Repeat your password" required>
+        </div>
+        <div class="form-group">
+            <label for="role">Role:</label>
+            <select id="role" name="role" required>
+                <option value="user">User</option>
+                <option value="farmer">Farmer</option>
+                <option value="consultant">Consultant</option>
+                <option value="admin">Admin</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="mobile">Mobile:</label>
+            <input id="mobile" name="mobile" type="text" placeholder="Mobile number">
+        </div>
+        <div class="form-group">
+            <label for="city">City:</label>
+            <input id="city" name="city" type="text" placeholder="City">
+        </div>
+        <div class="form-group">
+            <label for="state">State:</label>
+            <input id="state" name="state" type="text" placeholder="State">
+        </div>
+        <div class="form-group">
+            <label for="country">Country:</label>
+            <input id="country" name="country" type="text" placeholder="Country">
+        </div>
+        <div class="form-group">
+            <label for="profession">Profession:</label>
+            <input id="profession" name="profession" type="text" placeholder="Profession">
+        </div>
+        <div class="form-group">
+            <label for="expertise">Expertise:</label>
+            <input id="expertise" name="expertise" type="text" placeholder="Expertise level">
+        </div>
+        <button class="btn" type="submit">Register</button>
+    </form>
+    <div class="auth-links">
+        <p>
+            Already have an account?
+            <a href="{{ url_for('auth.login') }}">Login here</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
